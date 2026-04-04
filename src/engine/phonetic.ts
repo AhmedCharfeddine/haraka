@@ -1,22 +1,4 @@
-const MAP: Record<string, string[]> = {
-  a: ["", "ا"],
-  b: ["ب"],
-  t: ["ت"],
-  s: ["س"],
-  l: ["ل"],
-  m: ["م"],
-  k: ["ك"],
-  d: ["د"],
-  r: ["ر"],
-  n: ["ن"],
-  h: ["ه"],
-  w: ["و"],
-  y: ["ي"],
-  "3": ["ع"],
-  "7": ["ح"],
-  "5": ["خ"],
-  sh: ["ش"],
-};
+import { MAP } from "./charmap";
 
 function tokenize(input: string): string[] {
   const tokens: string[] = [];
@@ -41,7 +23,7 @@ export function generatePhonetic(input: string): string[] {
   let results: string[] = [""];
 
   for (const token of tokens) {
-    const options = MAP[token] || [token];
+    const options = MAP[token] || [];
 
     const next: string[] = [];
 
@@ -55,4 +37,20 @@ export function generatePhonetic(input: string): string[] {
   }
 
   return Array.from(new Set(results));
+}
+
+export function applyEndOfWordRules(candidates: string[]): string[] {
+  const result = [...candidates];
+
+  for (const candidate of candidates) {
+    if (candidate.endsWith("ا")) {
+      result.push(candidate.slice(0, -1) + "ى");
+      result.push(candidate.slice(0, -1) + "ة");
+    }
+    if (candidate.endsWith("اه")) {
+      result.push(candidate.slice(0, -2) + "ة");
+    }
+  }
+
+  return Array.from(new Set(result));
 }

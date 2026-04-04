@@ -1,6 +1,5 @@
 import { normalize } from "../utils/helpers";
-import { generatePhonetic } from "./phonetic";
-import { generateFromPatterns } from "./patterns";
+import { generatePhonetic, applyEndOfWordRules } from "./phonetic";
 import { rankCandidates } from "./ranking";
 
 export function transliterate(input: string, candidateNumber = 3): string[] {
@@ -12,12 +11,10 @@ export function transliterate(input: string, candidateNumber = 3): string[] {
 
   if (!normalized) return [];
 
-  const phonetic = generatePhonetic(normalized);
-  const patterns = generateFromPatterns(normalized);
+  let candidates = generatePhonetic(normalized);
+  candidates = applyEndOfWordRules(candidates);
 
-  const merged = Array.from(new Set([...phonetic, ...patterns]));
-
-  const ranked = rankCandidates(normalized, merged);
+  const ranked = rankCandidates(normalized, candidates);
 
   return ranked.slice(0, candidateNumber);
 }

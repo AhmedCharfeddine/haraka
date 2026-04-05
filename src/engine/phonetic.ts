@@ -1,21 +1,5 @@
-import { MAP } from "./charmap";
-
-function tokenize(input: string): string[] {
-  const tokens: string[] = [];
-
-  for (let i = 0; i < input.length; i++) {
-    const two = input.slice(i, i + 2);
-
-    if (MAP[two]) {
-      tokens.push(two);
-      i++;
-    } else {
-      tokens.push(input[i] ?? '');
-    }
-  }
-
-  return tokens;
-}
+import { MAP } from "./constants/charmap";
+import { tokenize } from "./utils/phonetics";
 
 export function generatePhonetic(input: string): string[] {
   const tokens = tokenize(input);
@@ -49,6 +33,9 @@ export function applyEndOfWordRules(candidates: string[]): string[] {
     }
     if (candidate.endsWith("اه")) {
       result.push(candidate.slice(0, -2) + "ة");
+    }
+    if (candidate.endsWith("و")) {
+      result.push(candidate + "ا")
     }
   }
 

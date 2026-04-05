@@ -1,6 +1,6 @@
 import { runEvaluation } from "./runner";
 
-const datasetPath = "datasets/tunisian";
+const datasetPath = "../assets/datasets/tunisian";
 
 const args = process.argv.slice(2);
 const verbose = args.includes("--verbose");

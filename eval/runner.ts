@@ -24,7 +24,7 @@ export async function runEvaluation(datasetPath: string): Promise<{
   const results: Result[] = [];
 
   for (const entry of dataset.entries) {
-    const output = transliterate(entry.input);
+    const output = await transliterate(entry.input);
 
     const correctTop1 = entry.expected.includes(output[0]);
     const correctTop3 = output.some((o) => entry.expected.includes(o));

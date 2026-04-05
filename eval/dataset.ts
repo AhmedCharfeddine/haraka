@@ -9,37 +9,31 @@ export type Dataset = {
   entries: DatasetEntry[];
 };
 
-export function parseAnnotatedFile(content: string): Map<string, string[]> {
-  const map = new Map<string, string[]>();
+export function parseTsvFile(content: string): DatasetEntry[] {
+  const entries: DatasetEntry[] = [];
 
   for (const line of content.split("\n")) {
     if (!line.trim()) continue;
 
-    const [input, arabic] = line.split("\t");
-    if (!input || !arabic) continue;
+    const parts = line.split("\t");
+    if (parts.length < 2) continue;
 
-    if (!map.has(input)) {
-      map.set(input, []);
-    }
-    map.get(input)!.push(arabic);
+    const input = parts[0].trim();
+    const expectedStr = parts[1].trim();
+    const frequency = parts[2] ? parseInt(parts[2].trim(), 10) : undefined;
+
+    if (!input || !expectedStr) continue;
+
+    const expected = expectedStr.split(",").map((e) => e.trim());
+
+    entries.push({
+      input,
+      expected,
+      frequency: isNaN(frequency as number) ? undefined : frequency,
+    });
   }
 
-  return map;
-}
-
-export function parseFrequencyFile(content: string): Map<string, number> {
-  const map = new Map<string, number>();
-
-  for (const line of content.split("\n")) {
-    if (!line.trim()) continue;
-
-    const [input, freq] = line.split("\t");
-    if (!input || !freq) continue;
-
-    map.set(input, parseInt(freq, 10));
-  }
-
-  return map;
+  return entries;
 }
 
 export async function loadDataset(
@@ -49,29 +43,9 @@ export async function loadDataset(
   const { join } = await import("path");
   const { readFileSync } = await import("fs");
 
-  const annotatedPath = join(datasetPath, "annotated/batch1.txt");
-  const frequencyPath = join(datasetPath, "frequency/batch1.txt");
-
-  const annotatedContent = readFileSync(annotatedPath, "utf-8");
-  const annotated = parseAnnotatedFile(annotatedContent);
-
-  let frequencies: Map<string, number> | undefined;
-  try {
-    const frequencyContent = readFileSync(frequencyPath, "utf-8");
-    frequencies = parseFrequencyFile(frequencyContent);
-  } catch {
-    // No frequency file - that's okay
-  }
-
-  const entries: DatasetEntry[] = [];
-
-  for (const [input, expected] of annotated) {
-    entries.push({
-      input,
-      expected,
-      frequency: frequencies?.get(input),
-    });
-  }
+  const tsvPath = join(datasetPath, "data.tsv");
+  const content = readFileSync(tsvPath, "utf-8");
+  const entries = parseTsvFile(content);
 
   return {
     name: datasetName,

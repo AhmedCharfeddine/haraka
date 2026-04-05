@@ -13,10 +13,10 @@ export const MAP: Record<string, string[]> = {
   d: ["د"],
   r: ["ر"],
   n: ["ن"],
-  h: ["ه"],
+  h: ["ه", "ح"],
   w: ["و"],
   y: ["ي"],
-  c: ["س"],
+  c: ["س", "ك"],
   f: ["ف"],
   g: ["ج"],
   j: ["ج"],
@@ -37,3 +37,8 @@ export const MAP: Record<string, string[]> = {
   "2": ["ء"],
   "9": ["ق"],
 };
+
+export const VOWELS = new Set(["a", "i", "o", "e", "u"]);
+
+export const ARABIC_VOWELS = new Set(["ا", "و", "ي", "ى", "ة"]);
+

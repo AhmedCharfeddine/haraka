@@ -11,6 +11,7 @@ type Result = {
   frequency?: number;
   correctTop1: boolean;
   correctTop3: boolean;
+  correctTop10: boolean;
 };
 
 export async function runEvaluation(datasetPath: string): Promise<{
@@ -24,10 +25,11 @@ export async function runEvaluation(datasetPath: string): Promise<{
   const results: Result[] = [];
 
   for (const entry of dataset.entries) {
-    const output = await transliterate(entry.input);
+    const output = await transliterate(entry.input, 10);
 
     const correctTop1 = entry.expected.includes(output[0]);
-    const correctTop3 = output.some((o) => entry.expected.includes(o));
+    const correctTop3 = output.slice(0, 3).some((o) => entry.expected.includes(o));
+    const correctTop10 = output.some((o) => entry.expected.includes(o));
 
     results.push({
       input: entry.input,
@@ -36,6 +38,7 @@ export async function runEvaluation(datasetPath: string): Promise<{
       frequency: entry.frequency,
       correctTop1,
       correctTop3,
+      correctTop10,
     });
   }
 

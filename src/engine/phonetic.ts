@@ -6,8 +6,8 @@ export function generatePhonetic(input: string): string[] {
 
   let results: string[] = [""];
 
-  for (const token of tokens) {
-    const options = MAP[token] || [];
+  for (var tokenIdx = 0; tokenIdx < tokens.length; tokenIdx++) {
+    const options = MAP[tokens[tokenIdx] || ""] || [];
 
     const next: string[] = [];
 
@@ -17,7 +17,14 @@ export function generatePhonetic(input: string): string[] {
       }
     }
 
-    results = next.slice(0, 10); // limit explosion
+    if (tokenIdx >= 1 && tokens[tokenIdx - 1] === tokens[tokenIdx]) {
+      // Duplicate successive letters could map to a single letter
+      results = results.concat(next);
+    }
+    else {
+      results = next;
+    }
+    results.splice(100); // limit explosion
   }
 
   return Array.from(new Set(results));

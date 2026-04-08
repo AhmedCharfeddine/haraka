@@ -1,12 +1,13 @@
 export const MAP: Record<string, string[]> = {
-  a: ["", "ا"],
-  i: ["", "ي"],
-  o: ["", "و"],
+  a: ["", "ا", "ع"],
+  i: ["", "ي", "ا"],
   e: ["", "ا"],
+  o: ["", "و"],
   u: ["", "و"],
+  y: ["ي"],
   b: ["ب"],
   t: ["ت", "ط"],
-  s: ["س"],
+  s: ["س", "ص"],
   l: ["ل"],
   m: ["م"],
   k: ["ك"],
@@ -15,8 +16,7 @@ export const MAP: Record<string, string[]> = {
   n: ["ن"],
   h: ["ه", "ح"],
   w: ["و"],
-  y: ["ي"],
-  c: ["س", "ك"],
+  c: ["س", "ص", "ك"],
   f: ["ف"],
   g: ["ج"],
   j: ["ج"],
@@ -34,11 +34,11 @@ export const MAP: Record<string, string[]> = {
   "3": ["ع"],
   "7": ["ح"],
   "5": ["خ"],
-  "2": ["ء"],
+  "8": ["غ"],
   "9": ["ق"],
 };
 
-export const VOWELS = new Set(["a", "i", "o", "e", "u"]);
+export const VOWELS = new Set(["a", "i", "o", "e", "u", "y", "ou"]);
 
 export const ARABIC_VOWELS = new Set(["ا", "و", "ي", "ى", "ة"]);
 

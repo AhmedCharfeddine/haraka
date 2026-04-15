@@ -1,7 +1,8 @@
-import { MAP } from "./constants/charmap";
-import { tokenize } from "./utils/phonetics";
+import { MAP } from "../constants/charmap";
+import { CANDIDATE_LIMIT } from "../constants/constants";
+import { tokenize } from "./phonetics";
 
-export function generatePhonetic(input: string): string[] {
+export function generateCandidates(input: string): string[] {
   const tokens = tokenize(input);
 
   let results: string[] = [""];
@@ -24,7 +25,7 @@ export function generatePhonetic(input: string): string[] {
     else {
       results = next;
     }
-    results.splice(100); // limit explosion
+    results.splice(CANDIDATE_LIMIT); // limit explosion
   }
 
   return Array.from(new Set(results));

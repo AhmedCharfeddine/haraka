@@ -1,4 +1,4 @@
-import { getArabicConsonants } from "../../utils/phonetics";
+import { getArabicConsonants } from "../../candidates/phonetics";
 
 /**
  * Returns a score (0-1) indicating what fraction of input's consonants appear in candidate.

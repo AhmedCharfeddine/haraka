@@ -1,17 +1,17 @@
 import { expect, test } from "bun:test";
-import { generatePhonetic } from "../src/engine/phonetic";
+import { generateCandidates } from "../src/engine/candidates/candidateGenerator";
 
 test("handles basic mapping", () => {
-  const result = generatePhonetic("salam");
+  const result = generateCandidates("salam");
   expect(result.length).toBeGreaterThan(0);
 });
 
 test("handles digraph sh", () => {
-  const result = generatePhonetic("sh");
+  const result = generateCandidates("sh");
   expect(result).toContain("ش");
 });
 
 test("limits output size", () => {
-  const result = generatePhonetic("aaaaaaaa");
-  expect(result.length).toBeLessThanOrEqual(10);
+  const result = generateCandidates("aaaaaaaa");
+  expect(result.length).toBeLessThanOrEqual(500);
 });

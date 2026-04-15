@@ -1,4 +1,4 @@
-import { extractArabicConsonantVowelPattern, extractLatinConsonantVowelPattern } from "../../utils/phonetics";
+import { extractArabicConsonantVowelPattern, extractLatinConsonantVowelPattern } from "../../candidates/phonetics";
 
 /**
  * Returns a score (0-1) measuring how similar the candidate's C/V pattern is to the input's C/V pattern.

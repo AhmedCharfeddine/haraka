@@ -1,10 +1,14 @@
 /**
  * Returns 1 if candidate exactly matches an expected Arabic output for the given input in the dataset, else 0.
  */
-export function getSeenInDatasetScore(candidate: string, input: string, latinToArabicMap: Map<string, string[]>): number {
-  const expectedArabic = latinToArabicMap.get(input);
-  if (expectedArabic && expectedArabic.includes(candidate)) {
-    return 1;
-  }
-  return 0;
+import { getExpectedArabic } from "../../../dataset/cache";
+
+export function getSeenInDatasetScore(
+  candidate: string, 
+  input: string,
+  dialect: string,
+  useFull: boolean
+): number {
+  const expected = getExpectedArabic(input, dialect, useFull);
+  return expected.includes(candidate) ? 1 : 0;
 }

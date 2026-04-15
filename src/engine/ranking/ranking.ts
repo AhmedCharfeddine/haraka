@@ -1,4 +1,3 @@
-import { getLatinToArabic, getArabicBigrams } from "./rankingData";
 import { getBigramScore } from "./metrics/bigram";
 import { getEndingBiasScore } from "./metrics/endingBias";
 import { getDuplicatePenaltyScore } from "./metrics/duplicatePenalty";
@@ -11,11 +10,11 @@ import { getVowelStartBiasScore } from "./metrics/startVowelBias";
 function scoreCandidate(
   input: string,
   candidate: string,
-  latinToArabicMap: Map<string, string[]>,
-  bigrams: Map<string, number>
+  dialect: string,
+  useFull: boolean
 ): number {
-  let score = WEIGHTS.SEEN_IN_DATASET * getSeenInDatasetScore(candidate, input, latinToArabicMap)
-    + WEIGHTS.BIGRAM_SCORE * getBigramScore(candidate, bigrams)
+  let score = WEIGHTS.SEEN_IN_DATASET * getSeenInDatasetScore(candidate, input, dialect, useFull)
+    + WEIGHTS.BIGRAM_SCORE * getBigramScore(candidate, dialect, useFull)
     + WEIGHTS.ENDING_BONUS * getEndingBiasScore(candidate)
     + WEIGHTS.DUPLICATE_PENALTY * getDuplicatePenaltyScore(candidate)
     + WEIGHTS.CONSONANT_PRESERVATION * getConsonantsPreservationScore(candidate, input)
@@ -26,17 +25,14 @@ function scoreCandidate(
 
 export async function rankCandidates(
   input: string,
-  candidates: string[]
+  candidates: string[],
+  dialect: string,
+  useFull: boolean
 ): Promise<string[]> {
-  const [latinToArabic, bigrams] = await Promise.all([
-    getLatinToArabic(),
-    getArabicBigrams(),
-  ]);
-
   return candidates
     .map((c) => ({
       value: c,
-      score: scoreCandidate(input, c, latinToArabic, bigrams),
+      score: scoreCandidate(input, c, dialect, useFull),
     }))
     .sort((a, b) => b.score - a.score)
     .map((c) => c.value);

@@ -1,8 +1,7 @@
 import { transliterate } from "../src";
-import { loadDataset, Dataset } from "./dataset";
-import { join } from "path";
-import { fileURLToPath } from "url";
-import { dirname } from "path";
+import { loadDataset, isTestWord } from "../src/dataset/loader";
+import { initializeDataset } from "../src/dataset/cache";
+import type { Dataset } from "../src/dataset/types";
 
 type Result = {
   input: string;
@@ -14,18 +13,20 @@ type Result = {
   correctTop10: boolean;
 };
 
-export async function runEvaluation(datasetPath: string): Promise<{
+export async function runEvaluation(dialect: string): Promise<{
   results: Result[];
   dataset: Dataset;
 }> {
 
-  const __dirname = dirname(fileURLToPath(import.meta.url));
-  const absPath = join(__dirname, datasetPath);
-  const dataset = await loadDataset(absPath, datasetPath);
+  const dataset = await loadDataset({ dialect: dialect, includeTest: true });
+  const testEntries = dataset.entries.filter((e) => isTestWord(e.input));
+
+  await initializeDataset(dialect);
+
   const results: Result[] = [];
 
-  for (const entry of dataset.entries) {
-    const output = await transliterate(entry.input, 10);
+  for (const entry of testEntries) {
+    const output = await transliterate(entry.input, 10, { dialect: dialect, useFullDataset: false });
 
     const correctTop1 = entry.expected.includes(output[0]);
     const correctTop3 = output.slice(0, 3).some((o) => entry.expected.includes(o));

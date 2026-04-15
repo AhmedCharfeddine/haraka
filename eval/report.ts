@@ -1,12 +1,11 @@
 import { runEvaluation } from "./runner";
 
-const datasetPath = "../assets/datasets/tunisian";
-
 const args = process.argv.slice(2);
 const verbose = args.includes("--verbose");
+const dialect = args.find((a) => !a.startsWith("--")) ?? "tn";
 
 async function printReport() {
-  const { results } = await runEvaluation(datasetPath);
+  const { results } = await runEvaluation(dialect);
 
   let total = results.length;
   let top1 = 0;
@@ -50,18 +49,16 @@ async function printReport() {
 }
 
 function printTable(metrics: { name: string; raw: number; weighted: number }[], total: number, failures: number) {
-  console.log(`\nDataset: ${total} entries`);
-  console.log("=============================================");
-  console.log("| Metric  | Raw Acc  | Weighted Acc |");
-  console.log("|---------------------------------------------|");
-
+  const totalDataset = Math.floor(total * 100 / 30);
+  console.log(`Dataset\t${dialect}\t`);
+  console.log(`${totalDataset} rows`);
+  console.log(`\nMetric\tRaw Acc\tWeighted Acc`);
   for (const m of metrics) {
-    console.log(`| ${m.name.padEnd(6)} | ${(m.raw * 100).toFixed(1).padStart(6)}%  | ${(m.weighted * 100).toFixed(1).padStart(6)}%     |`);
+    console.log(`${m.name}\t${(m.raw * 100).toFixed(1)}%\t${(m.weighted * 100).toFixed(1)}%`);
   }
-
-  console.log("=============================================");
+  console.log(`\nFailures\t${failures}`);
   if (!verbose && failures > 0) {
-    console.log(`Failures: ${failures} (use --verbose to see samples)`);
+    console.log(`(use --verbose to see samples)`);
   }
 }
 

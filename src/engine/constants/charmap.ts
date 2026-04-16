@@ -18,7 +18,7 @@ export const MAP: Record<string, string[]> = {
   w: ["و"],
   c: ["س", "ص", "ك"],
   f: ["ف"],
-  g: ["ج"],
+  g: ["ج", "ق"],
   j: ["ج"],
   q: ["ق"],
   v: ["ف"],

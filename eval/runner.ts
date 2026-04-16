@@ -2,18 +2,9 @@ import { transliterate } from "../src";
 import { loadDataset, isTestWord } from "../src/dataset/loader";
 import { initializeDataset } from "../src/dataset/cache";
 import type { Dataset } from "../src/dataset/types";
+import type { Result } from "./types";
 
-type Result = {
-  input: string;
-  expected: string[];
-  output: string[];
-  frequency?: number;
-  correctTop1: boolean;
-  correctTop3: boolean;
-  correctTop10: boolean;
-};
-
-export async function runEvaluation(dialect: string): Promise<{
+export async function runEvaluation(dialect: string, numSuggestions: number = 5): Promise<{
   results: Result[];
   dataset: Dataset;
 }> {
@@ -26,20 +17,21 @@ export async function runEvaluation(dialect: string): Promise<{
   const results: Result[] = [];
 
   for (const entry of testEntries) {
-    const output = await transliterate(entry.input, 10, { dialect: dialect, useFullDataset: false });
+    const output = await transliterate(entry.input, numSuggestions, { dialect: dialect, useFullDataset: false });
 
-    const correctTop1 = entry.expected.includes(output[0]);
-    const correctTop3 = output.slice(0, 3).some((o) => entry.expected.includes(o));
-    const correctTop10 = output.some((o) => entry.expected.includes(o));
+    let rank = 0;
+    for (let i = 0; i < output.length; i++) {
+      if (entry.expected.includes(output[i])) {
+        rank = i + 1;
+        break;
+      }
+    }
 
     results.push({
       input: entry.input,
       expected: entry.expected,
       output,
-      frequency: entry.frequency,
-      correctTop1,
-      correctTop3,
-      correctTop10,
+      rank,
     });
   }
 

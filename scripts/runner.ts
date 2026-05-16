@@ -1,7 +1,7 @@
-import { transliterate } from "../src";
-import { loadDataset, isTestWord } from "../src/dataset/loader";
-import { initializeDataset } from "../src/dataset/cache";
-import type { Dataset } from "../src/dataset/types";
+import { transliterate } from "../core";
+import { loadDataset, isTestWord } from "../core/dataset/loader";
+import { initializeDataset } from "../core/dataset/cache";
+import type { Dataset } from "../core/dataset/types";
 import type { Result } from "./types";
 
 export async function runEvaluation(dialect: string, numSuggestions: number = 5): Promise<{

@@ -6,7 +6,7 @@
     "@types/bun": "latest"
   },
   "scripts": {
-    "benchmark": "bun run eval/report.ts",
+    "benchmark": "bun run scripts/report.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

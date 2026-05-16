@@ -1,5 +1,5 @@
 import { expect, test, describe, beforeEach } from "bun:test";
-import { initializeDataset, getExpectedArabic, getBigramFrequency, clearCache } from "../src/dataset/cache";
+import { initializeDataset, getExpectedArabic, getBigramFrequency, clearCache } from "./cache";
 
 describe("cache.ts - initializeDataset loads correct data", () => {
   beforeEach(() => {

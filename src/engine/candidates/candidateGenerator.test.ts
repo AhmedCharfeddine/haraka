@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { generateCandidates } from "../src/engine/candidates/candidateGenerator";
+import { generateCandidates } from "./candidateGenerator";
 
 test("handles basic mapping", () => {
   const result = generateCandidates("salam");

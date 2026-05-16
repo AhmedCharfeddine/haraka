@@ -1,5 +1,5 @@
 import { expect, test, describe } from "bun:test";
-import { simpleHash, isTestWord, parseTsvFile } from "../src/dataset/loader";
+import { simpleHash, isTestWord, parseTsvFile } from "./loader";
 
 describe("loader.ts - simpleHash", () => {
   test("is deterministic - same input produces same output", () => {

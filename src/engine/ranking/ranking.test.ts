@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { rankCandidates } from "../src/engine/ranking/ranking";
-import { initializeDataset } from "../src/dataset/cache";
+import { rankCandidates } from "./ranking";
+import { initializeDataset } from "../../dataset/cache";
 
 test("boosts common words", async () => {
   await initializeDataset("tn");
